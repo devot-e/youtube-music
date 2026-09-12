@@ -1,20 +1,28 @@
 from __future__ import annotations
-
+import gi
+gi.require_version("Gtk", "4.0")
 from gi.repository import Gdk, GObject, Pango, Gtk
+from collections.abc import Callable
 
 from youtube_music.models.playlist import Playlist
 from youtube_music.models.song import Song
 from youtube_music.ui.thumbnails import load_thumbnail, placeholder_image
 
-
+# @GObject.registerClass
 class PlaylistRow(Gtk.ListBoxRow):
-    def __init__(self, song: Song, index: int, playlist: Playlist) -> None:
+    __gtype_name__ = 'PlaylistRow'
+    def __init__(self, song: Song, index: int, playlist: Playlist,
+                # on_play: Callable[[Song], None],
+                # on_queue: Callable[[Song], None],
+                ) -> None:
+        print(type(self))
         super().__init__()
+        print(type(self))
         self.song = song
         self._index = index
         self._playlist = playlist
         self.add_css_class("playlist-row")
-        self.set_activatable(False)
+        # self.set_activatable(False)
 
         box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         box.set_margin_top(6)

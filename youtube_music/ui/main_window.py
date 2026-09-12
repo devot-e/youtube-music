@@ -26,7 +26,11 @@ class MainWindow(Gtk.ApplicationWindow):
             on_queue=application.queue_song,
         )
         self.search_bar = SearchBar(on_search=application.search)
-        self.playlist_panel = PlaylistPanel(playlist)
+        self.playlist_panel = PlaylistPanel(playlist
+                                            ,
+            on_play=application.play_song,
+            # on_queue=application.queue_song,
+        )
         self.player_bar = PlayerBar(player, on_toggle=application.toggle_pause)
 
         main_column = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
