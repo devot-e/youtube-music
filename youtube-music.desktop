@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=YouTube Music
+Comment=YouTube Music Desktop Client
+Exec=/home/raj/youtube-music/.venv/bin/python -m youtube_music
+Path=/home/raj/youtube-music
+Terminal=false
+Categories=Audio;Music;
+Icon=multimedia-player
