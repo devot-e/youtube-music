@@ -1,4 +1,4 @@
-# YouTube Music Player
+# YouTube Music Player (everything is AI made)
 
 A GTK4 music player that searches YouTube with **yt-dlp** and plays audio with **mpv**.
 
